@@ -142,6 +142,11 @@ input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margi
 
 
 <style>
+.gd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:36px}.gd a{display:block;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden}.gd img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}.gd div{padding:20px 22px 24px}.gd p{color:var(--mid);margin-top:6px}.gd a:hover h3{text-decoration:underline}@media(max-width:760px){.gd{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="alt" id="guides"><div class="in"><h2>Solar guides</h2><div class="gd"><a href="guides/check-roof-before-solar-dhaka/"><img src="hero-day.webp" width="1600" height="800" loading="lazy" alt="Rows of solar modules under a blue sky"><div><h3>How to check a roof before installing solar in Dhaka</h3><p>Usable area, shadow lengths, tilt, structure and the 2025 net metering rules, in seven steps.</p></div></a><a href="guides/bangladesh-solar-plants-panels-inverters/"><img src="tee-cable.webp" width="1600" height="800" loading="lazy" alt="Module rows and cable drums at the Teesta solar plant"><div><h3>Panels and inverters at Teesta, Sonagazi and Sirajganj solar plants</h3><p>Brands, quantities and DC/AC ratio at three plants with 343 MW in total.</p></div></a></div></div></section>
+
+<style>
 .sv{background:var(--deep);color:#fff}.sv .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 64px;align-items:end}.sv .lead{color:#cfe3d8;margin:0}
 .offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;margin-top:44px}.offer li{padding:26px 0 28px;border-top:1px solid #3d6656}.offer h3{font-size:25px;line-height:1.2}.offer p{color:#cfe3d8;margin-top:8px;max-width:46ch}.offer .get{color:#fff;font-weight:600}.offer .get span{color:#ffd65c}
 .ask{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:20px 40px;align-items:center;background:#ffd65c;color:var(--deep);border-radius:20px;padding:26px 30px;margin-top:28px}.ask li{display:grid;grid-template-columns:auto 1fr;gap:12px;line-height:1.4}.ask b{font-size:32px;line-height:1}.ask ol{display:contents}
@@ -165,7 +170,7 @@ input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margi
 <label for="f-msg" id="l-msg">About the job</label><textarea id="f-msg" rows="4" aria-describedby="f-err"></textarea><p id="f-err" aria-live="polite"></p>
 <div class="act"><a class="btn f" id="f-gmail" href="#msg" target="_blank" rel="noopener">Send with Gmail</a><a class="btn" id="f-mail" href="#msg">Send with my email app</a></div>
 <p class="hint">Your message opens in your own email, ready to send.</p></form></div>
-<div class="in base"><p><b>Md. Jalal Uddin</b><br>Electrical Engineer, Dhaka, Bangladesh</p><ul><li><a href="#do">What I do</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#approach">Approach</a></li><li><a href="#consultancy">Services</a></li></ul><ul><li><a href="https://www.linkedin.com/in/engrjalaleee">LinkedIn</a></li><li><a href="mailto:engrjalaleee@gmail.com">Email</a></li></ul><a class="btn" href="#home">Back to top</a></div></footer>
+<div class="in base"><p><b>Md. Jalal Uddin</b><br>Electrical Engineer, Dhaka, Bangladesh</p><ul><li><a href="#do">What I do</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#approach">Approach</a></li><li><a href="#guides">Guides</a></li><li><a href="#consultancy">Services</a></li></ul><ul><li><a href="https://www.linkedin.com/in/engrjalaleee">LinkedIn</a></li><li><a href="mailto:engrjalaleee@gmail.com">Email</a></li></ul><a class="btn" href="#home">Back to top</a></div></footer>
 <dialog id="view" aria-label="Photo"><img alt=""><p></p><button class="btn" type="button" autofocus>Close</button></dialog>
 <script>
 {
@@ -282,13 +287,16 @@ const $=i=>document.getElementById(i),hero=$('home'),cv=$('scene'),box=hero.quer
 const now=new Date(),clock=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()},day=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/864e5);
 const B=360/365*(day-81)*R,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),dec=23.45*Math.sin(360/365*(284+day)*R)*R,half=Math.acos(-Math.tan(23.8*R)*Math.tan(dec))/R*4,noon=718.4-eot;
 let min=clock(),own=false,s;
-const sun=()=>360+(min-noon+half)/(2*half)*720,label=()=>{const h=Math.floor(min/60),m=min%60;$('ck').textContent=`Your time ${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'am':'pm'}, facing south`;$('tod').value=min;$('tod').setAttribute('aria-valuetext',$('ck').textContent)};
-const show=()=>{label();s.set(sun());hero.classList.toggle('night',s.dark)};
+const sun=()=>360+(min-noon+half)/(2*half)*720,label=()=>{const q=Math.round(min)%1440,h=Math.floor(q/60),m=q%60;$('ck').textContent=`Your time ${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'am':'pm'}, facing south`;$('tod').value=q;$('tod').setAttribute('aria-valuetext',$('ck').textContent)};
+let sweep=false;const show=()=>{label();s.set(sun(),sweep);hero.classList.toggle('night',s.dark)};
 const still=()=>{s=null;cv.remove();box.hidden=true;hero.classList.toggle('night',dark0)},dark0=min<noon-half||min>noon+half;
 if(dark0){$('still').src='hero-night.webp';$('still-p').srcset='hero-night-phone.webp';hero.classList.add('night')}label();
-$('tod').addEventListener('input',e=>{own=true;min=+e.target.value;if(s)show();else label()});
-setInterval(()=>{if(!own&&s){min=clock();show()}},2e4);
-const force=location.search.includes('force3d'),load=()=>import('./scene3d.js').then(m=>{s=m.start(cv,{phone:innerWidth<700,calm:matchMedia('(prefers-reduced-motion:reduce)').matches,force,giveUp:still});show();cv.classList.add('on')}).catch(still);
+$('tod').addEventListener('input',e=>{own=true;sweep=false;min=+e.target.value;if(s)show();else label()});
+setInterval(()=>{if(!own&&s&&!sweep){min=clock();show()}},2e4);
+// opening: the sun rises and moves to the visitor's time in about 6 seconds
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,open=()=>{const from=340,now=clock(),to=now<from?now+1440:now;let v=0,last=performance.now();sweep=true;min=from;show();
+ const go=n=>{if(!sweep||!s)return;v=Math.min(1,v+Math.min(.06,(n-last)/1e3)/6);last=n;min=from+(to-from)*(v*(2-v));if(v>=1){sweep=false;min=clock()}show();if(sweep)requestAnimationFrame(go)};requestAnimationFrame(go)};
+const force=location.search.includes('force3d'),load=()=>import('./scene3d.js').then(m=>{s=m.start(cv,{phone:innerWidth<700,calm,force,giveUp:still});if(!calm)open();else show();cv.classList.add('on')}).catch(still);
 if(navigator.connection?.saveData)still();else if(document.readyState==='complete')load();else addEventListener('load',load);
 }
 {
