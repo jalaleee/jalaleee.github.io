@@ -40,7 +40,7 @@ section{padding:clamp(60px,8vw,112px) max(5vw,18px)}.in{max-width:1160px;margin:
 .bar .in{display:flex;justify-content:space-between;align-items:center;gap:0 24px;flex-wrap:wrap;min-height:68px}
 .bar a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}.bar .n{font-weight:800;font-size:21px}.bar ul{display:flex;gap:0 24px;overflow-x:auto}.bar ul a[aria-current]{color:var(--leaf);box-shadow:inset 0 -3px var(--leaf)}.bar ul a:hover{color:var(--leaf);text-decoration:underline}
 .hero{position:relative;min-height:min(820px,calc(100vh - 70px));padding:clamp(40px,7vh,88px) max(5vw,18px) 250px;color:var(--deep);background:#a6dcf8;overflow:hidden}
-.land{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}canvas.land{opacity:0;transition:opacity 1.2s}canvas.land.on{opacity:1}.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,#ffffff8c,#ffffff45 34%,#fff0 56%);-webkit-mask:linear-gradient(#000 45%,#0000 70%);mask:linear-gradient(#000 45%,#0000 70%);transition:opacity .6s}.hero.night .veil{opacity:0}@media(max-width:700px){.veil{background:#ffffff66}}.hero .in{position:relative}.hero .clock[hidden]{display:none}
+.land{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}canvas.land{opacity:0;transition:opacity 1.1s ease-in-out}img.land{filter:blur(16px);transform:scale(1.06)}.flat img.land{filter:none;transform:none}canvas.land.on{opacity:1}.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,#ffffff8c,#ffffff45 34%,#fff0 56%);-webkit-mask:linear-gradient(#000 45%,#0000 70%);mask:linear-gradient(#000 45%,#0000 70%);transition:opacity .6s}.hero.night .veil{opacity:0}@media(max-width:700px){.veil{background:#ffffff66}}.hero .in{position:relative}.hero .clock[hidden]{display:none}
 h1{font-weight:800;font-size:clamp(40px,5.6vw,74px);line-height:1.02;letter-spacing:-.035em;max-width:13em;text-wrap:balance}
 .hero p{font-size:clamp(19px,1.8vw,23px);line-height:1.5;max-width:31em;margin-top:20px;max-width:34ch}
 .hero .ttl{font-weight:800;font-size:clamp(24px,2.6vw,34px);line-height:1.2;margin-top:10px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.tags li{padding:4px 12px;border:1.5px solid var(--deep);border-radius:8px;font-weight:600;font-size:15px;background:#ffffffb3}
@@ -52,7 +52,7 @@ h1{font-weight:800;font-size:clamp(40px,5.6vw,74px);line-height:1.02;letter-spac
 </style>
 <header class="bar"><div class="in"><a class="n" href="#home">Md. Jalal Uddin</a><nav aria-label="Main"><ul><li><a href="#do">What I do</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#consultancy">Services</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
 <main>
-<div class="hero" id="home"><picture><source id="still-p" media="(max-width:700px)" srcset="hero-day-phone.webp"><img id="still" class="land" src="hero-day.webp" alt="Wind turbines behind rows of solar modules" fetchpriority="high"></picture><canvas id="scene" class="land" aria-hidden="true"></canvas><div class="veil"></div><div class="in"><h1>Md. Jalal Uddin</h1><p class="ttl">Electrical Engineer</p><p>I design and implement solar PV systems, backed by site work on 343&nbsp;MW of solar plants. I survey the roof, prepare the drawings and check the work on site.</p><ul class="tags"><li>PVsyst</li><li>AutoCAD</li><li>Helioscope</li><li>SketchUp</li></ul>
+<div class="hero night" id="home"><picture><source id="still-p" media="(max-width:700px)" srcset="hero-dawn-phone.webp"><img id="still" class="land" src="hero-dawn.webp" alt="Wind turbines behind rows of solar modules" fetchpriority="high"></picture><canvas id="scene" class="land" aria-hidden="true"></canvas><div class="veil"></div><div class="in"><h1>Md. Jalal Uddin</h1><p class="ttl">Electrical Engineer</p><p>I design and implement solar PV systems, backed by site work on 343&nbsp;MW of solar plants. I survey the roof, prepare the drawings and check the work on site.</p><ul class="tags"><li>PVsyst</li><li>AutoCAD</li><li>Helioscope</li><li>SketchUp</li></ul>
 <div class="act"><a class="btn f" href="#projects">See my projects</a><a class="btn" href="#msg" data-k="c">Request a consultation</a><a class="btn" href="Md-Jalal-Uddin-CV.pdf" download>Download my CV</a></div></div><div class="clock"><output id="ck" for="tod">Your time</output><input id="tod" type="range" min="0" max="1439" step="5" aria-label="Time of day"></div></div>
 
 <style>
@@ -289,14 +289,14 @@ const B=360/365*(day-81)*R,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(
 let min=clock(),own=false,s;
 const sun=()=>360+(min-noon+half)/(2*half)*720,label=()=>{const q=Math.round(min)%1440,h=Math.floor(q/60),m=q%60;$('ck').textContent=`Your time ${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'am':'pm'}, facing south`;$('tod').value=q;$('tod').setAttribute('aria-valuetext',$('ck').textContent)};
 let sweep=false;const show=()=>{label();s.set(sun(),sweep);hero.classList.toggle('night',s.dark)};
-const still=()=>{s=null;cv.remove();box.hidden=true;hero.classList.toggle('night',dark0)},dark0=min<noon-half||min>noon+half;
-if(dark0){$('still').src='hero-night.webp';$('still-p').srcset='hero-night-phone.webp';hero.classList.add('night')}label();
+const still=()=>{s=null;const k=dark0?'night':'day';$('still-p').srcset=`hero-${k}-phone.webp`;$('still').src=`hero-${k}.webp`;hero.classList.add('flat');cv.remove();box.hidden=true;hero.classList.toggle('night',dark0)},dark0=min<noon-half||min>noon+half;
+label();
 $('tod').addEventListener('input',e=>{own=true;sweep=false;min=+e.target.value;if(s)show();else label()});
 setInterval(()=>{if(!own&&s&&!sweep){min=clock();show()}},2e4);
-// opening: the sun rises and moves to the visitor's time in about 6 seconds
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,open=()=>{const from=340,now=clock(),to=now<from?now+1440:now;let v=0,last=performance.now();sweep=true;min=from;show();
- const go=n=>{if(!sweep||!s)return;v=Math.min(1,v+Math.min(.06,(n-last)/1e3)/6);last=n;min=from+(to-from)*(v*(2-v));if(v>=1){sweep=false;min=clock()}show();if(sweep)requestAnimationFrame(go)};requestAnimationFrame(go)};
-const force=location.search.includes('force3d'),load=()=>import('./scene3d.js').then(m=>{s=m.start(cv,{phone:innerWidth<700,calm,force,giveUp:still});if(!calm)open();else show();cv.classList.add('on')}).catch(still);
+// opening: the sun rises and moves to the visitor's time in about 8 seconds
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,open=()=>{const from=340,now=clock(),to=now<from?now+1440:now;let v=0,last=performance.now();if(!s||own)return;sweep=true;min=from;show();
+ const go=n=>{if(!sweep||!s)return;v=Math.min(1,v+Math.min(.06,(n-last)/1e3)/8);last=n;min=from+(to-from)*(v*v*v*(v*(v*6-15)+10));if(v>=1){sweep=false;min=clock()}show();if(sweep)requestAnimationFrame(go)};requestAnimationFrame(go)};
+const force=location.search.includes('force3d'),load=()=>import('./scene3d.js?v=3').then(m=>{s=m.start(cv,{phone:innerWidth<700,calm,force,giveUp:still});if(!calm){min=340;sweep=true}show();return s.warm().then(()=>{if(!s)return;cv.classList.add('on');if(!calm)setTimeout(open,900)})}).catch(still);
 if(navigator.connection?.saveData)still();else if(document.readyState==='complete')load();else addEventListener('load',load);
 }
 {
