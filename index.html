@@ -53,7 +53,7 @@ h1{font-weight:800;font-size:clamp(40px,5.6vw,74px);line-height:1.02;letter-spac
 <header class="bar"><div class="in"><a class="n" href="#home">Md. Jalal Uddin</a><nav aria-label="Main"><ul><li><a href="#do">What I do</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#consultancy">Services</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
 <main>
 <div class="hero night" id="home"><picture><source id="still-p" media="(max-width:900px) and (orientation:portrait)" srcset="hero-dawn-phone.webp"><img id="still" class="land" src="hero-dawn.webp" alt="Wind turbines behind rows of solar modules" fetchpriority="high"></picture><script>{const h=new Date().getHours();if(h>17||h<6){document.getElementById("still-p").srcset="hero-dusk-phone.webp";document.getElementById("still").src="hero-dusk.webp"}}</script><canvas id="scene" class="land" aria-hidden="true"></canvas><div class="veil"></div><div class="in"><h1>Md. Jalal Uddin</h1><p class="ttl">Electrical Engineer</p><p>I design and implement solar PV systems, backed by site work on 343&nbsp;MW of solar plants. I survey the roof, prepare the drawings and check the work on site.</p><ul class="tags"><li>PVsyst</li><li>AutoCAD</li><li>Helioscope</li><li>SketchUp</li></ul>
-<div class="act"><a class="btn f" href="#projects">See my projects</a><a class="btn" href="#msg" data-k="c">Request a consultation</a><a class="btn" href="Md-Jalal-Uddin-CV.pdf" download>Download my CV</a></div></div><div class="clock"><output id="ck" for="tod">Your time</output><input id="tod" type="range" min="0" max="1439" step="5" aria-label="Time of day"></div></div>
+<div class="act"><a class="btn f" href="#projects">See my projects</a><a class="btn" href="#msg" data-k="c">Request a consultation</a><a class="btn" href="Md-Jalal-Uddin-CV.pdf" download>Download my CV</a></div></div></div>
 
 <style>
 .flow{background:var(--deep);color:#fff;padding:clamp(36px,4vw,56px) max(5vw,18px)}.flow ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 56px}.flow li{position:relative}.flow b{display:block;color:#ffd65c;font-weight:800;font-size:21px}.flow span{display:block;margin-top:6px;color:#dcebe3;max-width:32ch}
@@ -285,22 +285,21 @@ new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.25}).observe(sv
 }
 {
 // top scene: a realistic 3D plant (scene3d.js) lit by the clock of the visitor's device; a still picture shows first and on devices without 3D
-const $=i=>document.getElementById(i),hero=$('home'),cv=$('scene'),box=hero.querySelector('.clock'),R=Math.PI/180;
+const $=i=>document.getElementById(i),hero=$('home'),cv=$('scene'),R=Math.PI/180;
 const now=new Date(),clock=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()},day=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/864e5);
 const B=360/365*(day-81)*R,eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),dec=23.45*Math.sin(360/365*(284+day)*R)*R,half=Math.acos(-Math.tan(23.8*R)*Math.tan(dec))/R*4,noon=718.4-eot;
 let min=clock(),own=false,s;
-const sun=()=>360+(min-noon+half)/(2*half)*720,label=()=>{const q=Math.round(min)%1440,h=Math.floor(q/60),m=q%60;$('ck').textContent=`Your time ${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'am':'pm'}, facing south`;$('tod').value=q;$('tod').setAttribute('aria-valuetext',$('ck').textContent)};
-let sweep=false;const moon=()=>((min-noon-half+2880)%1440)/(1440-2*half);const show=()=>{label();s.set(sun(),sweep,moon());hero.classList.toggle('night',s.dark)};
-const still=()=>{s=null;const k=dark0?'night':'day';$('still-p').srcset=`hero-${k}-phone.webp`;$('still').src=`hero-${k}.webp`;cv.remove();if(!own)min=clock();label();box.hidden=true;hero.classList.toggle('night',dark0)},dark0=min<noon-half||min>noon+half;
-label();
-$('tod').addEventListener('input',e=>{own=true;sweep=false;min=+e.target.value;if(s)show();else label()});
+const sun=()=>360+(min-noon+half)/(2*half)*720;
+let sweep=false;const moon=()=>((min-noon-half+2880)%1440)/(1440-2*half);const show=()=>{s.set(sun(),sweep,moon());hero.classList.toggle('night',s.dark)};
+const still=()=>{s=null;const k=dark0?'night':'day';$('still-p').srcset=`hero-${k}-phone.webp`;$('still').src=`hero-${k}.webp`;cv.remove();if(!own)min=clock();hero.classList.toggle('night',dark0)},dark0=min<noon-half||min>noon+half;
+addEventListener('settime',e=>{own=true;sweep=false;min=+e.detail;if(s)show()}); // used by still.py
 setInterval(()=>{if(!own&&s&&!sweep){min=clock();show()}},2e4);
 // opening: by day the sun rises and stops at the visitor's time; by night the moon does the same from sunset
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,rise=Math.round(noon-half),set=Math.round(noon+half);
 const path=()=>{const now=clock();return now>set+40?[set+25,now]:now<rise-30?[set+25,now+1440]:[rise-30,Math.max(now,rise-29)]};
 const open=()=>{if(!s||own)return;const[from,to]=path(),sec=2.5+5.5*Math.min(1,(to-from)/(2*half));let v=0,last=performance.now();sweep=true;
  const go=n=>{if(!sweep||!s)return;v=Math.min(1,v+Math.min(.06,(n-last)/1e3)/sec);last=n;min=from+(to-from)*(v*v*v*(v*(v*6-15)+10));if(v>=1){sweep=false;min=clock()}show();if(sweep)requestAnimationFrame(go)};requestAnimationFrame(go)};
-if(!calm){min=path()[0];label()}
+if(!calm)min=path()[0];
 const force=location.search.includes('force3d'),load=()=>import('./scene3d.js?v=6').then(m=>{s=m.start(cv,{phone:matchMedia('(max-width:900px) and (orientation:portrait)').matches||location.search.includes('tall'),calm,force,giveUp:force?()=>{}:still});if(!calm&&!own){min=path()[0];sweep=true}show();return s.warm().then(()=>{if(!s)return;cv.classList.add('on');if(!calm)setTimeout(open,550)})}).catch(still);
 if(navigator.connection?.saveData)still();else if(document.readyState==='complete')load();else addEventListener('load',load);
 }
